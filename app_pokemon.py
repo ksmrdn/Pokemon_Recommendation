@@ -69,7 +69,8 @@ def match():
         sugg = [card(j) for j in REC.suggest(name)]
         return render_template("notfound.html", query=name, suggestions=sugg), 404
     recs = [explain(i, m) for m in REC.recommend(i)]
-    return render_template("match.html", fav=card(i), recs=recs)
+    family = [[card(j) for j in stage] for stage in REC.family(i)]
+    return render_template("match.html", fav=card(i), recs=recs, family=family)
 
 
 @app.route("/random")

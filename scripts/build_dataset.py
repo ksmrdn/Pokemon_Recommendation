@@ -14,6 +14,8 @@ Rules
   PokeAPI's two flags give one rule for all nine generations.
 - Generation = the species' generation, so Mega Venusaur and Alolan Raichu are Gen 1,
   as in Pokemon.csv.
+- evolution_chain_id and evolves_from (Pokedex number of the previous stage, empty for
+  the first stage) come from pokemon_species; every form shares its species' values.
 """
 import sys
 import urllib.request
@@ -68,7 +70,10 @@ def build(T):
             "Type 1": ty.loc[p.id, 1], "Type 2": ty.loc[p.id].get(2) if 2 in ty.columns else None,
             **{c: int(stats.loc[p.id, c]) for c in STAT_COLS.values()},
             "Generation": int(s.generation_id), "Legendary": bool(s.is_legendary or s.is_mythical),
-            "Mythical": bool(s.is_mythical), "is_default": bool(p.is_default), "pokeapi_id": int(p.id),
+            "Mythical": bool(s.is_mythical),
+            "evolution_chain_id": int(s.evolution_chain_id),
+            "evolves_from": int(s.evolves_from_species_id) if pd.notna(s.evolves_from_species_id) else None,
+            "is_default": bool(p.is_default), "pokeapi_id": int(p.id),
         })
     df = pd.DataFrame(rows)
     df["Type 2"] = df["Type 2"].where(df["Type 2"].notna(), "")
@@ -78,7 +83,8 @@ def build(T):
     dropped = df.loc[dup.sort_index()]
     df = df.loc[~dup.sort_index()].sort_values(["#", "is_default", "pokeapi_id"], ascending=[True, False, True])
     cols = ["#", "Name", "species", "Type 1", "Type 2", "Total", *STAT_COLS.values(),
-            "Generation", "Legendary", "Mythical", "pokeapi_id"]
+            "Generation", "Legendary", "Mythical", "evolution_chain_id", "evolves_from", "pokeapi_id"]
+    df["evolves_from"] = df["evolves_from"].astype("Int64")
     return df[cols].reset_index(drop=True), dropped
 
 

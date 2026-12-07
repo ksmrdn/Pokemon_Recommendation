@@ -22,6 +22,37 @@
   </div>
 </section>
 
+<section class="family" aria-label="Evolution family">
+  <div class="album-head">
+    <h2>Stage Evolution</h2>
+    {% if family|length > 1 %}
+    <p class="legend">Earlier and later stages. They stay out of the matches below, so those six are all new faces.</p>
+    {% else %}
+    <p class="legend">{{ family[0][0].name }} does not evolve, so its family is just itself.</p>
+    {% endif %}
+  </div>
+  <ol class="stages">
+    {% for stage in family %}
+    <li class="stage">
+      <span class="stage-no">Stage {{ loop.index }}</span>
+      <div class="stage-row">
+        {% for c in stage %}
+        {% if c.dex == fav.dex %}
+        <span class="sticker mini here" aria-current="page">
+          <span class="here-tag">this page</span>
+        {% else %}
+        <a class="sticker mini" href="{{ url_for('match', name=c.name) }}">
+        {% endif %}
+          <img src="{{ c.artwork }}" alt="{{ c.name }}" width="120" height="120" loading="lazy">
+          <span class="name">{{ c.name }}</span>
+        {% if c.dex == fav.dex %}</span>{% else %}</a>{% endif %}
+        {% endfor %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
 <section class="album" aria-label="Recommendations">
   <div class="album-head">
     <h2>Your matches</h2>

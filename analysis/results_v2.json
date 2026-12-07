@@ -101,9 +101,35 @@
     "max": 31,
     "under_6": 447
   },
+  "families": {
+    "chains": 540,
+    "species_that_evolve_or_evolve_from": 826,
+    "species_without_family": 199,
+    "largest_family": 9,
+    "largest_family_example": "Eevee"
+  },
+  "v2_without_family_rule": {
+    "queries_with_own_form_in_top6": 0,
+    "queries_with_repeated_species": 0,
+    "queries_with_family_in_top6": 697,
+    "family_slots": 932,
+    "catalogue_coverage": 1165,
+    "catalogue_coverage_pct": 93.6,
+    "max_times_recommended": 17,
+    "most_recommended": "Tapu Lele",
+    "never_recommended": 80,
+    "mean_primary_matches": 2.761,
+    "share_perfect_primary": 76.1,
+    "pages_all_six_perfect": 712,
+    "share_shared_type": 99.8,
+    "mean_stat_distance": 2.211,
+    "order_decided_by_row_order": 6
+  },
   "v1": {
     "queries_with_own_form_in_top6": 241,
     "queries_with_repeated_species": 648,
+    "queries_with_family_in_top6": 746,
+    "family_slots": 1401,
     "catalogue_coverage": 906,
     "catalogue_coverage_pct": 72.8,
     "max_times_recommended": 43,
@@ -119,17 +145,19 @@
   "v2": {
     "queries_with_own_form_in_top6": 0,
     "queries_with_repeated_species": 0,
-    "catalogue_coverage": 1165,
-    "catalogue_coverage_pct": 93.6,
-    "max_times_recommended": 17,
-    "most_recommended": "Tapu Lele",
-    "never_recommended": 80,
-    "mean_primary_matches": 2.761,
-    "share_perfect_primary": 76.1,
-    "pages_all_six_perfect": 712,
-    "share_shared_type": 99.8,
-    "mean_stat_distance": 2.211,
-    "order_decided_by_row_order": 6
+    "queries_with_family_in_top6": 0,
+    "family_slots": 0,
+    "catalogue_coverage": 1160,
+    "catalogue_coverage_pct": 93.2,
+    "max_times_recommended": 18,
+    "most_recommended": "Rainy Castform",
+    "never_recommended": 85,
+    "mean_primary_matches": 2.691,
+    "share_perfect_primary": 69.1,
+    "pages_all_six_perfect": 607,
+    "share_shared_type": 99.7,
+    "mean_stat_distance": 2.174,
+    "order_decided_by_row_order": 8
   },
   "search": {
     "v1_display_name": 991,
@@ -139,18 +167,19 @@
     "v1_fail_regional": 56
   },
   "never_recommended_v2": {
-    "total": 80,
-    "mega_or_primal": 37,
-    "other_forms": 36,
-    "regular": 7,
+    "total": 85,
+    "mega_or_primal": 34,
+    "other_forms": 40,
+    "regular": 11,
     "regular_examples": [
       "Chansey",
       "Shuckle",
       "Blissey",
       "Slaking",
+      "Wailord",
       "Kecleon",
-      "Alomomola",
-      "Guzzlord"
+      "Bronzor",
+      "Alomomola"
     ]
   },
   "examples": {
@@ -167,9 +196,9 @@
         "Seel",
         "Psyduck",
         "Goldeen",
-        "Wartortle",
         "Staryu",
-        "Horsea"
+        "Horsea",
+        "Tentacool"
       ],
       "v2_primary": [
         3,
@@ -193,9 +222,9 @@
         "Vileplume",
         "Victreebel",
         "Exeggutor",
-        "Ivysaur",
         "Gloom",
-        "Weepinbell"
+        "Weepinbell",
+        "Tangela"
       ],
       "v2_primary": [
         3,
@@ -243,11 +272,11 @@
       ],
       "v2": [
         "Voltorb",
-        "Raichu",
         "Magnemite",
         "Electabuzz",
         "Electrode",
-        "Magneton"
+        "Magneton",
+        "Jolteon"
       ],
       "v2_primary": [
         3,
@@ -271,9 +300,9 @@
         "Bramblin",
         "Capsakid",
         "Poltchageist",
-        "Floragato",
         "Smoliv",
-        "Dolliv"
+        "Dolliv",
+        "Brambleghast"
       ],
       "v2_primary": [
         3,
@@ -294,16 +323,136 @@
         "Venusaur"
       ],
       "v2": [
-        "Haunter",
-        "Gastly",
         "Mega Chandelure",
         "Flutter Mane",
         "Mismagius",
-        "Polteageist"
+        "Polteageist",
+        "Sensu Oricorio",
+        "Venusaur"
+      ],
+      "v2_primary": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "Dragonite": {
+      "v1": [
+        "Dratini",
+        "Dragonair",
+        "Mega Dragonite",
+        "Bulbasaur",
+        "Ivysaur",
+        "Venusaur"
+      ],
+      "v2": [
+        "Mega Altaria",
+        "Salamence",
+        "Garchomp",
+        "Gyarados",
+        "Baxcalibur",
+        "Kommo-o"
+      ],
+      "v2_primary": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "v2_without_family_rule": [
+        "Dragonair",
+        "Dratini",
+        "Mega Altaria",
+        "Salamence",
+        "Garchomp",
+        "Gyarados"
+      ],
+      "family": [
+        [
+          "Dratini"
+        ],
+        [
+          "Dragonair"
+        ],
+        [
+          "Dragonite"
+        ]
+      ]
+    },
+    "Eevee": {
+      "v1": [
+        "Pidgey",
+        "Pidgeotto",
+        "Pidgeot",
+        "Mega Pidgeot",
+        "Rattata",
+        "Raticate"
+      ],
+      "v2": [
+        "Ditto",
+        "Pidgeotto",
+        "Farfetch’d",
+        "Pidgey",
+        "Porygon",
+        "Spearow"
       ],
       "v2_primary": [
         3,
         3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "v2_without_family_rule": [
+        "Ditto",
+        "Pidgeotto",
+        "Farfetch’d",
+        "Pidgey",
+        "Porygon",
+        "Spearow"
+      ],
+      "family": [
+        [
+          "Eevee"
+        ],
+        [
+          "Vaporeon",
+          "Jolteon",
+          "Flareon",
+          "Espeon",
+          "Umbreon",
+          "Leafeon",
+          "Glaceon",
+          "Sylveon"
+        ]
+      ]
+    },
+    "Koraidon": {
+      "v1": [
+        "Galarian Zapdos",
+        "Marshadow",
+        "Zamazenta",
+        "Crowned Zamazenta",
+        "Kubfu",
+        "Urshifu"
+      ],
+      "v2": [
+        "Zamazenta",
+        "Marshadow",
+        "Galarian Zapdos",
+        "Urshifu",
+        "Okidogi",
+        "Miraidon"
+      ],
+      "v2_primary": [
+        2,
+        2,
         2,
         2,
         2,
@@ -358,6 +507,8 @@
     "v1": {
       "queries_with_own_form_in_top6": 104,
       "queries_with_repeated_species": 267,
+      "queries_with_family_in_top6": 475,
+      "family_slots": 833,
       "catalogue_coverage": 562,
       "catalogue_coverage_pct": 70.2,
       "max_times_recommended": 35,
@@ -373,17 +524,19 @@
     "v2": {
       "queries_with_own_form_in_top6": 0,
       "queries_with_repeated_species": 0,
-      "catalogue_coverage": 756,
-      "catalogue_coverage_pct": 94.5,
+      "queries_with_family_in_top6": 0,
+      "family_slots": 0,
+      "catalogue_coverage": 751,
+      "catalogue_coverage_pct": 93.9,
       "max_times_recommended": 17,
       "most_recommended": "Marshtomp",
-      "never_recommended": 44,
-      "mean_primary_matches": 2.787,
-      "share_perfect_primary": 78.7,
-      "pages_all_six_perfect": 500,
+      "never_recommended": 49,
+      "mean_primary_matches": 2.715,
+      "share_perfect_primary": 71.6,
+      "pages_all_six_perfect": 434,
       "share_shared_type": 99.7,
-      "mean_stat_distance": 2.162,
-      "order_decided_by_row_order": 3
+      "mean_stat_distance": 2.133,
+      "order_decided_by_row_order": 8
     },
     "search": {
       "v1_csv_name": 702,

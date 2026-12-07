@@ -8,8 +8,9 @@ Ranking, in order:
 2. Tie-break 1: the two Pokemon share at least one type across Type 1 and Type 2.
 3. Tie-break 2: closest base stats (Euclidean distance on standardized
    HP, Attack, Defense, Sp. Atk, Sp. Def, Speed).
-Rows with the same Pokedex number as the query (Mega and alternate forms) are
-excluded, and at most one form per Pokedex number is returned.
+Rows in the query's evolution family (its own Mega and alternate forms, earlier and
+later stages) are excluded, and at most one form per Pokedex number is returned.
+The family is shown separately: Recommender.family() returns it stage by stage.
 """
 from __future__ import annotations
 
@@ -68,6 +69,9 @@ def load(csv_path: Path | None = None) -> pd.DataFrame:
         df["species"] = parsed.str[1]
         sprites = pd.read_csv(BASE / "data" / "sprite_ids.csv")
         df["sprite_id"] = df["Name"].map(dict(zip(sprites["Name"], sprites["sprite_id"]))).fillna(df["dex"]).astype(int)
+        evo = pd.read_csv(DATA).drop_duplicates("#").set_index("#")
+        df["evolution_chain_id"] = df["dex"].map(evo["evolution_chain_id"])
+        df["evolves_from"] = df["dex"].map(evo["evolves_from"])
     df["status"] = np.where(df["Legendary"], "Legendary", "Not legendary")
     df["artwork"] = df["sprite_id"].map(ARTWORK.format)
     return df
@@ -82,9 +86,19 @@ class Match:
 
 
 class Recommender:
-    def __init__(self, df: pd.DataFrame):
+    def __init__(self, df: pd.DataFrame, exclude_family: bool = True):
         self.df = df.reset_index(drop=True)
         d = self.df
+        self.exclude_family = exclude_family
+        self.chain = d["evolution_chain_id"].to_numpy()
+        self.base_row = {dx: i for i, dx in reversed(list(enumerate(d["dex"])))}   # first row per dex
+        prev = {int(dx): int(f) for dx, f in zip(d["dex"], d["evolves_from"]) if pd.notna(f)}
+        def stage(dx):
+            n = 0
+            while dx in prev:
+                dx, n = prev[dx], n + 1
+            return n
+        self.stage = {int(dx): stage(int(dx)) for dx in d["dex"].unique()}
         self.t1 = d["Type 1"].to_numpy()
         self.gen = d["Generation"].to_numpy()
         self.leg = d["Legendary"].to_numpy()
@@ -124,7 +138,7 @@ class Recommender:
         order = np.lexsort((dist, -shared.astype(int), -primary))
         out, seen = [], {self.dex[i]}
         for j in order:
-            if self.dex[j] in seen:
+            if self.dex[j] in seen or (self.exclude_family and self.chain[j] == self.chain[i]):
                 continue
             seen.add(self.dex[j])
             out.append(Match(int(j), int(primary[j]), bool(shared[j]), float(dist[j])))
@@ -132,6 +146,15 @@ class Recommender:
 
     def recommend(self, i: int, k: int = 6) -> list[Match]:
         return self.rank(i)[:k]
+
+    def family(self, i: int) -> list[list[int]]:
+        """The query's evolution family as stages (base row of each species),
+        e.g. Eevee -> [[Eevee], [Vaporeon, Jolteon, ... Sylveon]]. [[i's species]] if it does not evolve."""
+        dexes = sorted({int(x) for x in self.dex[self.chain == self.chain[i]]})
+        stages: dict[int, list[int]] = {}
+        for dx in dexes:
+            stages.setdefault(self.stage[dx], []).append(self.base_row[dx])
+        return [stages[k] for k in sorted(stages)]
 
 
 def recommend_v1(df: pd.DataFrame, k: int = 6) -> np.ndarray:
