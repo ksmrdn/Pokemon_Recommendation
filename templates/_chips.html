@@ -1,0 +1,3 @@
+{% macro chips(c) -%}
+<span class="chips">{% for t in c.types %}<span class="type t-{{ t|lower }}">{{ t }}</span>{% endfor %}<span class="chip">Gen {{ c.gen }}</span>{% if c.mythical %}<span class="chip legend">★ Mythical</span>{% elif c.legendary %}<span class="chip legend">★ Legendary</span>{% endif %}</span>
+{%- endmacro %}

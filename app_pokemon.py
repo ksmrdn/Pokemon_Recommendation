@@ -1,72 +1,93 @@
-from flask import Flask, abort, render_template, request, send_from_directory, url_for, redirect, jsonify
-import pandas as pd 
-import numpy as np 
+"""Pokemon Sticker Match: type a Pokemon you like, get six similar ones.
+
+Ranking lives in recommender.py; evaluation in recommender_v2.ipynb.
+Run:  python app_pokemon.py   then open http://127.0.0.1:4400
+"""
 import json
-import requests
-from sklearn.feature_extraction.text import CountVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
+import random
+from pathlib import Path
+
+from flask import Flask, redirect, render_template, request, url_for
+
+from recommender import STATS, Recommender, load
+
+BASE = Path(__file__).resolve().parent
+DF = load()
+REC = Recommender(DF)
+RESULTS = json.loads((BASE / "analysis" / "results_v2.json").read_text())
+STAT_MAX = {s: int(DF[s].max()) for s in STATS}
 
 app = Flask(__name__)
+NAMES = sorted(DF["display"])
 
-@app.route('/')
+
+@app.context_processor
+def all_names():
+    return {"names": NAMES}
+
+
+def card(i):
+    r = DF.iloc[i]
+    return {
+        "idx": int(i),
+        "name": r["display"],
+        "dex": int(r["dex"]),
+        "types": [t for t in (r["Type 1"], r["Type 2"]) if t],
+        "gen": int(r["Generation"]),
+        "legendary": bool(r["Legendary"]),
+        "mythical": bool(r.get("Mythical", False)),
+        "artwork": r["artwork"],
+        "total": int(r["Total"]),
+        "stats": [{"label": s, "value": int(r[s]), "pct": round(100 * r[s] / STAT_MAX[s])} for s in STATS],
+    }
+
+
+def explain(q, m):
+    a, b = DF.iloc[q], DF.iloc[m.idx]
+    dots = [
+        {"on": a["Type 1"] == b["Type 1"], "label": f"{b['Type 1']} type" if a["Type 1"] == b["Type 1"] else "different main type"},
+        {"on": a["Generation"] == b["Generation"], "label": f"Gen {b['Generation']}" if a["Generation"] == b["Generation"] else "different generation"},
+        {"on": a["Legendary"] == b["Legendary"], "label": "both legendary or mythical" if b["Legendary"] and a["Legendary"] else ("both non-legendary" if a["Legendary"] == b["Legendary"] else "legendary status differs")},
+    ]
+    return {**card(m.idx), "dots": dots, "score": m.primary, "shared_type": m.shared_type,
+            "stat_close": m.stat_distance < 1.5}
+
+
+@app.route("/")
 def home():
-    return render_template('home.html')
+    pick = random.randrange(len(DF))
+    return render_template("home.html", pick=card(pick), results=RESULTS)
 
-@app.route('/hasil',methods=['GET','POST'])
-def recommendation():
-    if request.method == 'POST':
-        body = request.form
-        fav = body['name']
-        fav = fav.capitalize()
 
-        if fav not in list(df_pokemon['Name']):
-            return redirect('/notFound')
-        ind_fav = df_pokemon[df_pokemon['Name']==fav].index.values[0]
-        
-        recom_poke = sorted(list(enumerate(csScore[ind_fav])), key=lambda a: a[1], reverse=True) 
-        fav_poke = df_pokemon.iloc[ind_fav][cols]
+@app.route("/match")
+def match():
+    name = (request.args.get("name") or "").strip()
+    if not name:
+        return redirect(url_for("home"))
+    i = REC.find(name)
+    if i is None:
+        sugg = [card(j) for j in REC.suggest(name)]
+        return render_template("notfound.html", query=name, suggestions=sugg), 404
+    recs = [explain(i, m) for m in REC.recommend(i)]
+    family = [[card(j) for j in stage] for stage in REC.family(i)]
+    return render_template("match.html", fav=card(i), recs=recs, family=family)
 
-        poke_sembarang = []
-        for i in recom_poke:
-            klop = {}
-            if i[0] == ind_fav:
-                continue
-            else:
-                num = df_pokemon.iloc[i[0]]['#']
-                name = df_pokemon.iloc[i[0]]['Name']
-                tipe = df_pokemon.iloc[i[0]]['Type 1']
-                gen = df_pokemon.iloc[i[0]]['Generation']
-                legend = df_pokemon.iloc[i[0]]['Legendary']
-                klop['num'] = num
-                klop['name'] = name
-                klop['tipe'] = tipe
-                klop['gen'] = gen
-                klop['legend'] = legend
-            poke_sembarang.append(klop)
-            if len(poke_sembarang) == 6:
-                break
-        # print(poke_sembarang)
-    return render_template('hasil.html', recommendation = poke_sembarang, myFav = fav_poke)
 
-@app.route('/filetemp/<path:path>')                           
-def filetemp(path):
-    return send_from_directory('./templates/image', path)
+@app.route("/random")
+def surprise():
+    return redirect(url_for("match", name=DF["display"].iloc[random.randrange(len(DF))]))
 
-@app.route('/notFound')
-def notFound():
-    return render_template('notFound.html')
+
+@app.route("/hasil", methods=["GET", "POST"])
+def legacy():
+    """v1 URL: keep old links working."""
+    return redirect(url_for("match", name=request.values.get("name", "")))
+
+
+@app.errorhandler(404)
+def not_found(_):
+    return render_template("notfound.html", query="", suggestions=[]), 404
+
 
 if __name__ == "__main__":
-    df_pokemon = pd.read_csv('Pokemon.csv')
-    # print(df_pokemon['Name'][0])
-    df_pokemon['Legendary'] = df_pokemon['Legendary'].replace({True: 'Legend', False:'Not Legend'})
-    cols = ['#','Name','Type 1','Generation','Legendary']
-    df_pokemon = df_pokemon[cols]
-    df_pokemon['Compare'] = df_pokemon.apply (lambda i: f"{i['Type 1']},{(i['Generation'])},{(i['Legendary'])}", axis= 1)
-
-    cv = CountVectorizer(tokenizer= lambda a: a.split(','))
-    cvPoke = cv.fit_transform(df_pokemon['Compare'])
-
-    csScore = cosine_similarity(cvPoke)
-
-    app.run(debug=True, port=4400)
+    app.run(debug=False, port=4400)

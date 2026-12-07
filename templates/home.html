@@ -1,58 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Poke Where Are You?</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-    <style>
-    body {
-        background-color: bisque;
-        color: darkcyan;
-        font-family: 'Segoe UI';
-        text-align: center;
-        vertical-align: middle;
-    }
-    form
-    {
-        text-align: center;
-        vertical-align: middle;
-    }
-    input{
-        border-radius: 4pt;
-        border-width: 2pt;
-        border-color: lightskyblue;    
-    }
-    button{
-        background-color: aliceblue;
-        color: darkolivegreen;
-        border: 2px;
-        border-color: lightsteelblue;
-        border-radius: 5px;
-    }
-        </style>
-
-</head>
-<body>
-    <br>
-        <img
-            src="http://localhost:4400/filetemp/pokemon-logo.png" width="600px" height="auto"
-        />
-        <br>
-        <form action="http://localhost:4400/hasil" method="POST">
-            <p>
-                <input name="name" type="text" size=50 placeholder="Type Pokemon Name" required/>
-            </p>
-            <p> 
-                <input type="submit" value="Go!">
-            </p>
-        </form>
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
-</body>
-</html>
-          
-</body>
-</html>
+{% extends "base.html" %}
+{% from "_chips.html" import chips %}
+{% block body %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">{{ "{:,}".format(results.species) }} Pokémon · {{ results.form_rows }} forms · Gen 1 to 9</p>
+    <h1>Tell me your favourite.<br>I'll fill the next page of your album.</h1>
+    <p class="lede">Type any Pokémon, Mega or alternate form included. You get its evolution family, then six stickers from other families that share its type, generation and legendary status, ranked by how close their base stats are.</p>
+    <form class="search" action="{{ url_for('match') }}" method="get" role="search">
+      <label class="sr" for="q">Pokémon name</label>
+      <input id="q" name="name" list="all-names" placeholder="e.g. Squirtle, mr mime, mega gengar" autocomplete="off" autofocus required>
+      <button type="submit">Find matches</button>
+    </form>
+    <p class="hint">Not sure? <a href="{{ url_for('surprise') }}">Open a random page</a></p>
+  </div>
+  <a class="sticker big tilt-r" href="{{ url_for('match', name=pick.name) }}">
+    <span class="tape" aria-hidden="true"></span>
+    <span class="no">#{{ '%03d' % pick.dex }}</span>
+    <img src="{{ pick.artwork }}" alt="{{ pick.name }}" width="320" height="320">
+    <span class="name">{{ pick.name }}</span>
+    {{ chips(pick) }}
+    <span class="caption">Random sticker. Tap to see its matches.</span>
+  </a>
+</section>
+<section class="facts">
+  <div><b>{{ results.v2.catalogue_coverage_pct|round(1) }}%</b><span>of the catalogue shows up as a recommendation</span></div>
+  <div><b>{{ "{:,}".format(results.search.v2_display_name) }}/{{ "{:,}".format(results.rows) }}</b><span>names you can search, any capitalisation</span></div>
+  <div><b>{{ results.v2.queries_with_family_in_top6 }}</b><span>pages that spend a match on the Pokémon's own evolutions or forms</span></div>
+</section>
+{% endblock %}

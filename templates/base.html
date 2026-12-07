@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Pokémon Sticker Match{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="wordmark" href="{{ url_for('home') }}">
+      <span class="wm-dot" aria-hidden="true"></span>
+      <span>Sticker<b>Match</b></span>
+    </a>
+    <form class="mini-search" action="{{ url_for('match') }}" method="get" role="search">
+      <label class="sr" for="q-top">Search a Pokémon</label>
+      <input id="q-top" name="name" list="all-names" placeholder="Search a Pokémon" autocomplete="off">
+      <button type="submit">Go</button>
+    </form>
+  </header>
+  <main>{% block body %}{% endblock %}</main>
+  <footer class="foot">
+    <p>A personal project by Rachmad Kusumardana. Recommendations come from type, generation, legendary status and base stats of 1,245 Pokémon and forms (Gen 1 to 9).</p>
+    <p>Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc. and Game Freak. Artwork via <a href="https://github.com/PokeAPI/sprites">PokeAPI/sprites</a>. Fan project, not affiliated or endorsed.</p>
+  </footer>
+  <datalist id="all-names">{% for n in names or [] %}<option value="{{ n }}">{% endfor %}</datalist>
+</body>
+</html>
