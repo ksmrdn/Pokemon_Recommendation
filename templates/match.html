@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_chips.html" import chips %}
+{% block title %}{{ fav.name }} · Sticker Match{% endblock %}
+{% block body %}
+<section class="fav">
+  <div class="sticker big tilt-l">
+    <span class="tape" aria-hidden="true"></span>
+    <span class="no">#{{ '%03d' % fav.dex }}</span>
+    <img src="{{ fav.artwork }}" alt="{{ fav.name }}" width="320" height="320">
+    <span class="name">{{ fav.name }}</span>
+    {{ chips(fav) }}
+  </div>
+  <div class="fav-copy">
+    <p class="eyebrow">Your favourite</p>
+    <h1>Six stickers for {{ fav.name }}'s page</h1>
+    <table class="stats" aria-label="Base stats">
+      {% for s in fav.stats %}
+      <tr><th>{{ s.label }}</th><td><span class="bar"><span style="width: {{ s.pct }}%"></span></span></td><td class="num">{{ s.value }}</td></tr>
+      {% endfor %}
+      <tr class="total"><th>Total</th><td></td><td class="num">{{ fav.total }}</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="album" aria-label="Recommendations">
+  <div class="album-head">
+    <h2>Your matches</h2>
+    <p class="legend"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span> one dot each for same main type, same generation, same legendary status</p>
+  </div>
+  <ol class="grid">
+    {% for r in recs %}
+    <li>
+      <a class="sticker {{ loop.cycle('tilt-l','tilt-r','tilt-0') }}" href="{{ url_for('match', name=r.name) }}">
+        <span class="no">#{{ '%03d' % r.dex }}</span>
+        <img src="{{ r.artwork }}" alt="{{ r.name }}" width="200" height="200" loading="lazy">
+        <span class="name">{{ r.name }}</span>
+        {{ chips(r) }}
+        <span class="why">
+          <span class="dots" aria-label="{{ r.score }} of 3 features match">{% for d in r.dots %}<i class="{{ 'on' if d.on }}" title="{{ d.label }}"></i>{% endfor %}</span>
+          <span class="why-text">{{ r.dots|selectattr('on')|map(attribute='label')|join(' · ') or 'closest stats left' }}{% if r.stat_close %}<br>similar base stats{% endif %}</span>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="hint">Tap any sticker to open its own page. <a href="{{ url_for('surprise') }}">Random page</a></p>
+</section>
+{% endblock %}

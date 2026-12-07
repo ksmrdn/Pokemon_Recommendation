@@ -1,0 +1,393 @@
+{
+  "run_date": "2026-12-07",
+  "sklearn": "1.6.1",
+  "dataset": "data/pokemon_gen1_9.csv",
+  "rows": 1245,
+  "species": 1025,
+  "form_rows": 220,
+  "mega_rows": 95,
+  "legendary": 141,
+  "generations_count": 9,
+  "by_generation": {
+    "1": {
+      "rows": 210,
+      "species": 151,
+      "legendary": 10
+    },
+    "2": {
+      "rows": 115,
+      "species": 100,
+      "legendary": 6
+    },
+    "3": {
+      "rows": 167,
+      "species": 135,
+      "legendary": 18
+    },
+    "4": {
+      "rows": 129,
+      "species": 107,
+      "legendary": 20
+    },
+    "5": {
+      "rows": 181,
+      "species": 156,
+      "legendary": 19
+    },
+    "6": {
+      "rows": 99,
+      "species": 72,
+      "legendary": 11
+    },
+    "7": {
+      "rows": 104,
+      "species": 88,
+      "legendary": 21
+    },
+    "8": {
+      "rows": 108,
+      "species": 96,
+      "legendary": 19
+    },
+    "9": {
+      "rows": 132,
+      "species": 120,
+      "legendary": 17
+    }
+  },
+  "type1_counts": {
+    "Water": 150,
+    "Normal": 130,
+    "Grass": 117,
+    "Bug": 91,
+    "Psychic": 83,
+    "Fire": 80,
+    "Electric": 76,
+    "Rock": 69,
+    "Dark": 60,
+    "Fighting": 55,
+    "Dragon": 52,
+    "Poison": 50,
+    "Ground": 49,
+    "Ghost": 48,
+    "Steel": 47,
+    "Ice": 44,
+    "Fairy": 34,
+    "Flying": 10
+  },
+  "mean_stats": {
+    "Not legendary": {
+      "HP": 68.6,
+      "Attack": 78.9,
+      "Defense": 73.2,
+      "Sp. Atk": 70.3,
+      "Sp. Def": 70.1,
+      "Speed": 67.2,
+      "Total": 428.3
+    },
+    "Legendary": {
+      "HP": 95.5,
+      "Attack": 110.6,
+      "Defense": 99.3,
+      "Sp. Atk": 111.6,
+      "Sp. Def": 102.1,
+      "Speed": 98.5,
+      "Total": 617.7
+    }
+  },
+  "v1_perfect_pool": {
+    "median": 8.0,
+    "min": 0,
+    "max": 31,
+    "under_6": 447
+  },
+  "v1": {
+    "queries_with_own_form_in_top6": 241,
+    "queries_with_repeated_species": 648,
+    "catalogue_coverage": 906,
+    "catalogue_coverage_pct": 72.8,
+    "max_times_recommended": 43,
+    "most_recommended": "Ekans",
+    "never_recommended": 339,
+    "mean_primary_matches": 2.816,
+    "share_perfect_primary": 81.6,
+    "pages_all_six_perfect": 798,
+    "share_shared_type": 98.6,
+    "mean_stat_distance": 2.796,
+    "order_decided_by_row_order": 1168
+  },
+  "v2": {
+    "queries_with_own_form_in_top6": 0,
+    "queries_with_repeated_species": 0,
+    "catalogue_coverage": 1165,
+    "catalogue_coverage_pct": 93.6,
+    "max_times_recommended": 17,
+    "most_recommended": "Tapu Lele",
+    "never_recommended": 80,
+    "mean_primary_matches": 2.761,
+    "share_perfect_primary": 76.1,
+    "pages_all_six_perfect": 712,
+    "share_shared_type": 99.8,
+    "mean_stat_distance": 2.211,
+    "order_decided_by_row_order": 6
+  },
+  "search": {
+    "v1_display_name": 991,
+    "v2_display_name": 1245,
+    "v2_lowercase": 1245,
+    "v1_fail_mega": 95,
+    "v1_fail_regional": 56
+  },
+  "never_recommended_v2": {
+    "total": 80,
+    "mega_or_primal": 37,
+    "other_forms": 36,
+    "regular": 7,
+    "regular_examples": [
+      "Chansey",
+      "Shuckle",
+      "Blissey",
+      "Slaking",
+      "Kecleon",
+      "Alomomola",
+      "Guzzlord"
+    ]
+  },
+  "examples": {
+    "Squirtle": {
+      "v1": [
+        "Wartortle",
+        "Blastoise",
+        "Mega Blastoise",
+        "Psyduck",
+        "Golduck",
+        "Poliwag"
+      ],
+      "v2": [
+        "Seel",
+        "Psyduck",
+        "Goldeen",
+        "Wartortle",
+        "Staryu",
+        "Horsea"
+      ],
+      "v2_primary": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "Venusaur": {
+      "v1": [
+        "Bulbasaur",
+        "Ivysaur",
+        "Mega Venusaur",
+        "Oddish",
+        "Gloom",
+        "Vileplume"
+      ],
+      "v2": [
+        "Vileplume",
+        "Victreebel",
+        "Exeggutor",
+        "Ivysaur",
+        "Gloom",
+        "Weepinbell"
+      ],
+      "v2_primary": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "Mewtwo": {
+      "v1": [
+        "Galarian Articuno",
+        "Mega Mewtwo X",
+        "Mega Mewtwo Y",
+        "Mew",
+        "Abra",
+        "Kadabra"
+      ],
+      "v2": [
+        "Galarian Articuno",
+        "Mew",
+        "Shadow Calyrex",
+        "Lunala",
+        "Ultra Necrozma",
+        "Azelf"
+      ],
+      "v2_primary": [
+        3,
+        3,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "Pikachu": {
+      "v1": [
+        "Partner Pikachu",
+        "Raichu",
+        "Alolan Raichu",
+        "Mega Raichu X",
+        "Mega Raichu Y",
+        "Magnemite"
+      ],
+      "v2": [
+        "Voltorb",
+        "Raichu",
+        "Magnemite",
+        "Electabuzz",
+        "Electrode",
+        "Magneton"
+      ],
+      "v2_primary": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "Sprigatito": {
+      "v1": [
+        "Floragato",
+        "Meowscarada",
+        "Smoliv",
+        "Dolliv",
+        "Arboliva",
+        "Bramblin"
+      ],
+      "v2": [
+        "Bramblin",
+        "Capsakid",
+        "Poltchageist",
+        "Floragato",
+        "Smoliv",
+        "Dolliv"
+      ],
+      "v2_primary": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "Mega Gengar": {
+      "v1": [
+        "Gastly",
+        "Haunter",
+        "Gengar",
+        "Bulbasaur",
+        "Ivysaur",
+        "Venusaur"
+      ],
+      "v2": [
+        "Haunter",
+        "Gastly",
+        "Mega Chandelure",
+        "Flutter Mane",
+        "Mismagius",
+        "Polteageist"
+      ],
+      "v2_primary": [
+        3,
+        3,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  "dataset_changes": {
+    "legendary_flag_differs": 8,
+    "legendary_examples": [
+      "Mew",
+      "Celebi",
+      "Cresselia",
+      "Phione",
+      "Manaphy",
+      "Keldeo",
+      "Meloetta",
+      "Genesect"
+    ],
+    "base_total_differs": 27,
+    "stat_examples": [
+      [
+        "Arbok",
+        438,
+        448
+      ],
+      [
+        "Dugtrio",
+        405,
+        425
+      ],
+      [
+        "Farfetch’d",
+        352,
+        377
+      ],
+      [
+        "Dodrio",
+        460,
+        470
+      ],
+      [
+        "Electrode",
+        480,
+        490
+      ]
+    ],
+    "old_rows": 800,
+    "old_species": 721
+  },
+  "legacy_800": {
+    "v1": {
+      "queries_with_own_form_in_top6": 104,
+      "queries_with_repeated_species": 267,
+      "catalogue_coverage": 562,
+      "catalogue_coverage_pct": 70.2,
+      "max_times_recommended": 35,
+      "most_recommended": "Wartortle",
+      "never_recommended": 238,
+      "mean_primary_matches": 2.827,
+      "share_perfect_primary": 82.7,
+      "pages_all_six_perfect": 518,
+      "share_shared_type": 98.1,
+      "mean_stat_distance": 2.757,
+      "order_decided_by_row_order": 765
+    },
+    "v2": {
+      "queries_with_own_form_in_top6": 0,
+      "queries_with_repeated_species": 0,
+      "catalogue_coverage": 756,
+      "catalogue_coverage_pct": 94.5,
+      "max_times_recommended": 17,
+      "most_recommended": "Marshtomp",
+      "never_recommended": 44,
+      "mean_primary_matches": 2.787,
+      "share_perfect_primary": 78.7,
+      "pages_all_six_perfect": 500,
+      "share_shared_type": 99.7,
+      "mean_stat_distance": 2.162,
+      "order_decided_by_row_order": 3
+    },
+    "search": {
+      "v1_csv_name": 702,
+      "v2_display_name": 800
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_chips.html" import chips %}
+{% block title %}Not found · Sticker Match{% endblock %}
+{% block body %}
+<section class="empty">
+  <div class="slot" aria-hidden="true">?</div>
+  <div>
+    <p class="eyebrow">Empty slot</p>
+    {% if query %}
+    <h1>No sticker called “{{ query }}”</h1>
+    {% else %}
+    <h1>This page is not in the album</h1>
+    {% endif %}
+    {% if suggestions %}<p class="lede">Did you mean one of these?</p>{% else %}<p class="lede">Check the spelling, or try a name from the list as you type.</p>{% endif %}
+    <form class="search" action="{{ url_for('match') }}" method="get" role="search">
+      <label class="sr" for="q">Pokémon name</label>
+      <input id="q" name="name" list="all-names" value="{{ query }}" autocomplete="off" required>
+      <button type="submit">Try again</button>
+    </form>
+  </div>
+</section>
+{% if suggestions %}
+<ol class="grid small">
+  {% for s in suggestions %}
+  <li><a class="sticker {{ loop.cycle('tilt-r','tilt-0','tilt-l') }}" href="{{ url_for('match', name=s.name) }}">
+    <img src="{{ s.artwork }}" alt="{{ s.name }}" width="140" height="140" loading="lazy">
+    <span class="name">{{ s.name }}</span>{{ chips(s) }}</a></li>
+  {% endfor %}
+</ol>
+{% endif %}
+{% endblock %}

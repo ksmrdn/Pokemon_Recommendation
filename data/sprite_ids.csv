@@ -1,0 +1,801 @@
+Name,sprite_id,source
+Bulbasaur,1,base
+Ivysaur,2,base
+Venusaur,3,base
+VenusaurMega Venusaur,10033,venusaur-mega
+Charmander,4,base
+Charmeleon,5,base
+Charizard,6,base
+CharizardMega Charizard X,10034,charizard-mega-x
+CharizardMega Charizard Y,10035,charizard-mega-y
+Squirtle,7,base
+Wartortle,8,base
+Blastoise,9,base
+BlastoiseMega Blastoise,10036,blastoise-mega
+Caterpie,10,base
+Metapod,11,base
+Butterfree,12,base
+Weedle,13,base
+Kakuna,14,base
+Beedrill,15,base
+BeedrillMega Beedrill,10090,beedrill-mega
+Pidgey,16,base
+Pidgeotto,17,base
+Pidgeot,18,base
+PidgeotMega Pidgeot,10073,pidgeot-mega
+Rattata,19,base
+Raticate,20,base
+Spearow,21,base
+Fearow,22,base
+Ekans,23,base
+Arbok,24,base
+Pikachu,25,base
+Raichu,26,base
+Sandshrew,27,base
+Sandslash,28,base
+Nidoran♀,29,base
+Nidorina,30,base
+Nidoqueen,31,base
+Nidoran♂,32,base
+Nidorino,33,base
+Nidoking,34,base
+Clefairy,35,base
+Clefable,36,base
+Vulpix,37,base
+Ninetales,38,base
+Jigglypuff,39,base
+Wigglytuff,40,base
+Zubat,41,base
+Golbat,42,base
+Oddish,43,base
+Gloom,44,base
+Vileplume,45,base
+Paras,46,base
+Parasect,47,base
+Venonat,48,base
+Venomoth,49,base
+Diglett,50,base
+Dugtrio,51,base
+Meowth,52,base
+Persian,53,base
+Psyduck,54,base
+Golduck,55,base
+Mankey,56,base
+Primeape,57,base
+Growlithe,58,base
+Arcanine,59,base
+Poliwag,60,base
+Poliwhirl,61,base
+Poliwrath,62,base
+Abra,63,base
+Kadabra,64,base
+Alakazam,65,base
+AlakazamMega Alakazam,10037,alakazam-mega
+Machop,66,base
+Machoke,67,base
+Machamp,68,base
+Bellsprout,69,base
+Weepinbell,70,base
+Victreebel,71,base
+Tentacool,72,base
+Tentacruel,73,base
+Geodude,74,base
+Graveler,75,base
+Golem,76,base
+Ponyta,77,base
+Rapidash,78,base
+Slowpoke,79,base
+Slowbro,80,base
+SlowbroMega Slowbro,10071,slowbro-mega
+Magnemite,81,base
+Magneton,82,base
+Farfetch'd,83,base
+Doduo,84,base
+Dodrio,85,base
+Seel,86,base
+Dewgong,87,base
+Grimer,88,base
+Muk,89,base
+Shellder,90,base
+Cloyster,91,base
+Gastly,92,base
+Haunter,93,base
+Gengar,94,base
+GengarMega Gengar,10038,gengar-mega
+Onix,95,base
+Drowzee,96,base
+Hypno,97,base
+Krabby,98,base
+Kingler,99,base
+Voltorb,100,base
+Electrode,101,base
+Exeggcute,102,base
+Exeggutor,103,base
+Cubone,104,base
+Marowak,105,base
+Hitmonlee,106,base
+Hitmonchan,107,base
+Lickitung,108,base
+Koffing,109,base
+Weezing,110,base
+Rhyhorn,111,base
+Rhydon,112,base
+Chansey,113,base
+Tangela,114,base
+Kangaskhan,115,base
+KangaskhanMega Kangaskhan,10039,kangaskhan-mega
+Horsea,116,base
+Seadra,117,base
+Goldeen,118,base
+Seaking,119,base
+Staryu,120,base
+Starmie,121,base
+Mr. Mime,122,base
+Scyther,123,base
+Jynx,124,base
+Electabuzz,125,base
+Magmar,126,base
+Pinsir,127,base
+PinsirMega Pinsir,10040,pinsir-mega
+Tauros,128,base
+Magikarp,129,base
+Gyarados,130,base
+GyaradosMega Gyarados,10041,gyarados-mega
+Lapras,131,base
+Ditto,132,base
+Eevee,133,base
+Vaporeon,134,base
+Jolteon,135,base
+Flareon,136,base
+Porygon,137,base
+Omanyte,138,base
+Omastar,139,base
+Kabuto,140,base
+Kabutops,141,base
+Aerodactyl,142,base
+AerodactylMega Aerodactyl,10042,aerodactyl-mega
+Snorlax,143,base
+Articuno,144,base
+Zapdos,145,base
+Moltres,146,base
+Dratini,147,base
+Dragonair,148,base
+Dragonite,149,base
+Mewtwo,150,base
+MewtwoMega Mewtwo X,10043,mewtwo-mega-x
+MewtwoMega Mewtwo Y,10044,mewtwo-mega-y
+Mew,151,base
+Chikorita,152,base
+Bayleef,153,base
+Meganium,154,base
+Cyndaquil,155,base
+Quilava,156,base
+Typhlosion,157,base
+Totodile,158,base
+Croconaw,159,base
+Feraligatr,160,base
+Sentret,161,base
+Furret,162,base
+Hoothoot,163,base
+Noctowl,164,base
+Ledyba,165,base
+Ledian,166,base
+Spinarak,167,base
+Ariados,168,base
+Crobat,169,base
+Chinchou,170,base
+Lanturn,171,base
+Pichu,172,base
+Cleffa,173,base
+Igglybuff,174,base
+Togepi,175,base
+Togetic,176,base
+Natu,177,base
+Xatu,178,base
+Mareep,179,base
+Flaaffy,180,base
+Ampharos,181,base
+AmpharosMega Ampharos,10045,ampharos-mega
+Bellossom,182,base
+Marill,183,base
+Azumarill,184,base
+Sudowoodo,185,base
+Politoed,186,base
+Hoppip,187,base
+Skiploom,188,base
+Jumpluff,189,base
+Aipom,190,base
+Sunkern,191,base
+Sunflora,192,base
+Yanma,193,base
+Wooper,194,base
+Quagsire,195,base
+Espeon,196,base
+Umbreon,197,base
+Murkrow,198,base
+Slowking,199,base
+Misdreavus,200,base
+Unown,201,base
+Wobbuffet,202,base
+Girafarig,203,base
+Pineco,204,base
+Forretress,205,base
+Dunsparce,206,base
+Gligar,207,base
+Steelix,208,base
+SteelixMega Steelix,10072,steelix-mega
+Snubbull,209,base
+Granbull,210,base
+Qwilfish,211,base
+Scizor,212,base
+ScizorMega Scizor,10046,scizor-mega
+Shuckle,213,base
+Heracross,214,base
+HeracrossMega Heracross,10047,heracross-mega
+Sneasel,215,base
+Teddiursa,216,base
+Ursaring,217,base
+Slugma,218,base
+Magcargo,219,base
+Swinub,220,base
+Piloswine,221,base
+Corsola,222,base
+Remoraid,223,base
+Octillery,224,base
+Delibird,225,base
+Mantine,226,base
+Skarmory,227,base
+Houndour,228,base
+Houndoom,229,base
+HoundoomMega Houndoom,10048,houndoom-mega
+Kingdra,230,base
+Phanpy,231,base
+Donphan,232,base
+Porygon2,233,base
+Stantler,234,base
+Smeargle,235,base
+Tyrogue,236,base
+Hitmontop,237,base
+Smoochum,238,base
+Elekid,239,base
+Magby,240,base
+Miltank,241,base
+Blissey,242,base
+Raikou,243,base
+Entei,244,base
+Suicune,245,base
+Larvitar,246,base
+Pupitar,247,base
+Tyranitar,248,base
+TyranitarMega Tyranitar,10049,tyranitar-mega
+Lugia,249,base
+Ho-oh,250,base
+Celebi,251,base
+Treecko,252,base
+Grovyle,253,base
+Sceptile,254,base
+SceptileMega Sceptile,10065,sceptile-mega
+Torchic,255,base
+Combusken,256,base
+Blaziken,257,base
+BlazikenMega Blaziken,10050,blaziken-mega
+Mudkip,258,base
+Marshtomp,259,base
+Swampert,260,base
+SwampertMega Swampert,10064,swampert-mega
+Poochyena,261,base
+Mightyena,262,base
+Zigzagoon,263,base
+Linoone,264,base
+Wurmple,265,base
+Silcoon,266,base
+Beautifly,267,base
+Cascoon,268,base
+Dustox,269,base
+Lotad,270,base
+Lombre,271,base
+Ludicolo,272,base
+Seedot,273,base
+Nuzleaf,274,base
+Shiftry,275,base
+Taillow,276,base
+Swellow,277,base
+Wingull,278,base
+Pelipper,279,base
+Ralts,280,base
+Kirlia,281,base
+Gardevoir,282,base
+GardevoirMega Gardevoir,10051,gardevoir-mega
+Surskit,283,base
+Masquerain,284,base
+Shroomish,285,base
+Breloom,286,base
+Slakoth,287,base
+Vigoroth,288,base
+Slaking,289,base
+Nincada,290,base
+Ninjask,291,base
+Shedinja,292,base
+Whismur,293,base
+Loudred,294,base
+Exploud,295,base
+Makuhita,296,base
+Hariyama,297,base
+Azurill,298,base
+Nosepass,299,base
+Skitty,300,base
+Delcatty,301,base
+Sableye,302,base
+SableyeMega Sableye,10066,sableye-mega
+Mawile,303,base
+MawileMega Mawile,10052,mawile-mega
+Aron,304,base
+Lairon,305,base
+Aggron,306,base
+AggronMega Aggron,10053,aggron-mega
+Meditite,307,base
+Medicham,308,base
+MedichamMega Medicham,10054,medicham-mega
+Electrike,309,base
+Manectric,310,base
+ManectricMega Manectric,10055,manectric-mega
+Plusle,311,base
+Minun,312,base
+Volbeat,313,base
+Illumise,314,base
+Roselia,315,base
+Gulpin,316,base
+Swalot,317,base
+Carvanha,318,base
+Sharpedo,319,base
+SharpedoMega Sharpedo,10070,sharpedo-mega
+Wailmer,320,base
+Wailord,321,base
+Numel,322,base
+Camerupt,323,base
+CameruptMega Camerupt,10087,camerupt-mega
+Torkoal,324,base
+Spoink,325,base
+Grumpig,326,base
+Spinda,327,base
+Trapinch,328,base
+Vibrava,329,base
+Flygon,330,base
+Cacnea,331,base
+Cacturne,332,base
+Swablu,333,base
+Altaria,334,base
+AltariaMega Altaria,10067,altaria-mega
+Zangoose,335,base
+Seviper,336,base
+Lunatone,337,base
+Solrock,338,base
+Barboach,339,base
+Whiscash,340,base
+Corphish,341,base
+Crawdaunt,342,base
+Baltoy,343,base
+Claydol,344,base
+Lileep,345,base
+Cradily,346,base
+Anorith,347,base
+Armaldo,348,base
+Feebas,349,base
+Milotic,350,base
+Castform,351,base
+Kecleon,352,base
+Shuppet,353,base
+Banette,354,base
+BanetteMega Banette,10056,banette-mega
+Duskull,355,base
+Dusclops,356,base
+Tropius,357,base
+Chimecho,358,base
+Absol,359,base
+AbsolMega Absol,10057,absol-mega
+Wynaut,360,base
+Snorunt,361,base
+Glalie,362,base
+GlalieMega Glalie,10074,glalie-mega
+Spheal,363,base
+Sealeo,364,base
+Walrein,365,base
+Clamperl,366,base
+Huntail,367,base
+Gorebyss,368,base
+Relicanth,369,base
+Luvdisc,370,base
+Bagon,371,base
+Shelgon,372,base
+Salamence,373,base
+SalamenceMega Salamence,10089,salamence-mega
+Beldum,374,base
+Metang,375,base
+Metagross,376,base
+MetagrossMega Metagross,10076,metagross-mega
+Regirock,377,base
+Regice,378,base
+Registeel,379,base
+Latias,380,base
+LatiasMega Latias,10062,latias-mega
+Latios,381,base
+LatiosMega Latios,10063,latios-mega
+Kyogre,382,base
+KyogrePrimal Kyogre,10077,kyogre-primal
+Groudon,383,base
+GroudonPrimal Groudon,10078,groudon-primal
+Rayquaza,384,base
+RayquazaMega Rayquaza,10079,rayquaza-mega
+Jirachi,385,base
+DeoxysNormal Forme,386,deoxys-normal
+DeoxysAttack Forme,10001,deoxys-attack
+DeoxysDefense Forme,10002,deoxys-defense
+DeoxysSpeed Forme,10003,deoxys-speed
+Turtwig,387,base
+Grotle,388,base
+Torterra,389,base
+Chimchar,390,base
+Monferno,391,base
+Infernape,392,base
+Piplup,393,base
+Prinplup,394,base
+Empoleon,395,base
+Starly,396,base
+Staravia,397,base
+Staraptor,398,base
+Bidoof,399,base
+Bibarel,400,base
+Kricketot,401,base
+Kricketune,402,base
+Shinx,403,base
+Luxio,404,base
+Luxray,405,base
+Budew,406,base
+Roserade,407,base
+Cranidos,408,base
+Rampardos,409,base
+Shieldon,410,base
+Bastiodon,411,base
+Burmy,412,base
+WormadamPlant Cloak,413,wormadam-plant
+WormadamSandy Cloak,10004,wormadam-sandy
+WormadamTrash Cloak,10005,wormadam-trash
+Mothim,414,base
+Combee,415,base
+Vespiquen,416,base
+Pachirisu,417,base
+Buizel,418,base
+Floatzel,419,base
+Cherubi,420,base
+Cherrim,421,base
+Shellos,422,base
+Gastrodon,423,base
+Ambipom,424,base
+Drifloon,425,base
+Drifblim,426,base
+Buneary,427,base
+Lopunny,428,base
+LopunnyMega Lopunny,10088,lopunny-mega
+Mismagius,429,base
+Honchkrow,430,base
+Glameow,431,base
+Purugly,432,base
+Chingling,433,base
+Stunky,434,base
+Skuntank,435,base
+Bronzor,436,base
+Bronzong,437,base
+Bonsly,438,base
+Mime Jr.,439,base
+Happiny,440,base
+Chatot,441,base
+Spiritomb,442,base
+Gible,443,base
+Gabite,444,base
+Garchomp,445,base
+GarchompMega Garchomp,10058,garchomp-mega
+Munchlax,446,base
+Riolu,447,base
+Lucario,448,base
+LucarioMega Lucario,10059,lucario-mega
+Hippopotas,449,base
+Hippowdon,450,base
+Skorupi,451,base
+Drapion,452,base
+Croagunk,453,base
+Toxicroak,454,base
+Carnivine,455,base
+Finneon,456,base
+Lumineon,457,base
+Mantyke,458,base
+Snover,459,base
+Abomasnow,460,base
+AbomasnowMega Abomasnow,10060,abomasnow-mega
+Weavile,461,base
+Magnezone,462,base
+Lickilicky,463,base
+Rhyperior,464,base
+Tangrowth,465,base
+Electivire,466,base
+Magmortar,467,base
+Togekiss,468,base
+Yanmega,469,base
+Leafeon,470,base
+Glaceon,471,base
+Gliscor,472,base
+Mamoswine,473,base
+Porygon-Z,474,base
+Gallade,475,base
+GalladeMega Gallade,10068,gallade-mega
+Probopass,476,base
+Dusknoir,477,base
+Froslass,478,base
+Rotom,479,base
+RotomHeat Rotom,10008,rotom-heat
+RotomWash Rotom,10009,rotom-wash
+RotomFrost Rotom,10010,rotom-frost
+RotomFan Rotom,10011,rotom-fan
+RotomMow Rotom,10012,rotom-mow
+Uxie,480,base
+Mesprit,481,base
+Azelf,482,base
+Dialga,483,base
+Palkia,484,base
+Heatran,485,base
+Regigigas,486,base
+GiratinaAltered Forme,487,giratina-altered
+GiratinaOrigin Forme,10007,giratina-origin
+Cresselia,488,base
+Phione,489,base
+Manaphy,490,base
+Darkrai,491,base
+ShayminLand Forme,492,shaymin-land
+ShayminSky Forme,10006,shaymin-sky
+Arceus,493,base
+Victini,494,base
+Snivy,495,base
+Servine,496,base
+Serperior,497,base
+Tepig,498,base
+Pignite,499,base
+Emboar,500,base
+Oshawott,501,base
+Dewott,502,base
+Samurott,503,base
+Patrat,504,base
+Watchog,505,base
+Lillipup,506,base
+Herdier,507,base
+Stoutland,508,base
+Purrloin,509,base
+Liepard,510,base
+Pansage,511,base
+Simisage,512,base
+Pansear,513,base
+Simisear,514,base
+Panpour,515,base
+Simipour,516,base
+Munna,517,base
+Musharna,518,base
+Pidove,519,base
+Tranquill,520,base
+Unfezant,521,base
+Blitzle,522,base
+Zebstrika,523,base
+Roggenrola,524,base
+Boldore,525,base
+Gigalith,526,base
+Woobat,527,base
+Swoobat,528,base
+Drilbur,529,base
+Excadrill,530,base
+Audino,531,base
+AudinoMega Audino,10069,audino-mega
+Timburr,532,base
+Gurdurr,533,base
+Conkeldurr,534,base
+Tympole,535,base
+Palpitoad,536,base
+Seismitoad,537,base
+Throh,538,base
+Sawk,539,base
+Sewaddle,540,base
+Swadloon,541,base
+Leavanny,542,base
+Venipede,543,base
+Whirlipede,544,base
+Scolipede,545,base
+Cottonee,546,base
+Whimsicott,547,base
+Petilil,548,base
+Lilligant,549,base
+Basculin,550,base
+Sandile,551,base
+Krokorok,552,base
+Krookodile,553,base
+Darumaka,554,base
+DarmanitanStandard Mode,555,darmanitan-standard
+DarmanitanZen Mode,10017,darmanitan-zen
+Maractus,556,base
+Dwebble,557,base
+Crustle,558,base
+Scraggy,559,base
+Scrafty,560,base
+Sigilyph,561,base
+Yamask,562,base
+Cofagrigus,563,base
+Tirtouga,564,base
+Carracosta,565,base
+Archen,566,base
+Archeops,567,base
+Trubbish,568,base
+Garbodor,569,base
+Zorua,570,base
+Zoroark,571,base
+Minccino,572,base
+Cinccino,573,base
+Gothita,574,base
+Gothorita,575,base
+Gothitelle,576,base
+Solosis,577,base
+Duosion,578,base
+Reuniclus,579,base
+Ducklett,580,base
+Swanna,581,base
+Vanillite,582,base
+Vanillish,583,base
+Vanilluxe,584,base
+Deerling,585,base
+Sawsbuck,586,base
+Emolga,587,base
+Karrablast,588,base
+Escavalier,589,base
+Foongus,590,base
+Amoonguss,591,base
+Frillish,592,base
+Jellicent,593,base
+Alomomola,594,base
+Joltik,595,base
+Galvantula,596,base
+Ferroseed,597,base
+Ferrothorn,598,base
+Klink,599,base
+Klang,600,base
+Klinklang,601,base
+Tynamo,602,base
+Eelektrik,603,base
+Eelektross,604,base
+Elgyem,605,base
+Beheeyem,606,base
+Litwick,607,base
+Lampent,608,base
+Chandelure,609,base
+Axew,610,base
+Fraxure,611,base
+Haxorus,612,base
+Cubchoo,613,base
+Beartic,614,base
+Cryogonal,615,base
+Shelmet,616,base
+Accelgor,617,base
+Stunfisk,618,base
+Mienfoo,619,base
+Mienshao,620,base
+Druddigon,621,base
+Golett,622,base
+Golurk,623,base
+Pawniard,624,base
+Bisharp,625,base
+Bouffalant,626,base
+Rufflet,627,base
+Braviary,628,base
+Vullaby,629,base
+Mandibuzz,630,base
+Heatmor,631,base
+Durant,632,base
+Deino,633,base
+Zweilous,634,base
+Hydreigon,635,base
+Larvesta,636,base
+Volcarona,637,base
+Cobalion,638,base
+Terrakion,639,base
+Virizion,640,base
+TornadusIncarnate Forme,641,tornadus-incarnate
+TornadusTherian Forme,10019,tornadus-therian
+ThundurusIncarnate Forme,642,thundurus-incarnate
+ThundurusTherian Forme,10020,thundurus-therian
+Reshiram,643,base
+Zekrom,644,base
+LandorusIncarnate Forme,645,landorus-incarnate
+LandorusTherian Forme,10021,landorus-therian
+Kyurem,646,base
+KyuremBlack Kyurem,10022,kyurem-black
+KyuremWhite Kyurem,10023,kyurem-white
+KeldeoOrdinary Forme,647,keldeo-ordinary
+KeldeoResolute Forme,10024,keldeo-resolute
+MeloettaAria Forme,648,meloetta-aria
+MeloettaPirouette Forme,10018,meloetta-pirouette
+Genesect,649,base
+Chespin,650,base
+Quilladin,651,base
+Chesnaught,652,base
+Fennekin,653,base
+Braixen,654,base
+Delphox,655,base
+Froakie,656,base
+Frogadier,657,base
+Greninja,658,base
+Bunnelby,659,base
+Diggersby,660,base
+Fletchling,661,base
+Fletchinder,662,base
+Talonflame,663,base
+Scatterbug,664,base
+Spewpa,665,base
+Vivillon,666,base
+Litleo,667,base
+Pyroar,668,base
+Flabébé,669,base
+Floette,670,base
+Florges,671,base
+Skiddo,672,base
+Gogoat,673,base
+Pancham,674,base
+Pangoro,675,base
+Furfrou,676,base
+Espurr,677,base
+MeowsticMale,678,meowstic-male
+MeowsticFemale,10025,meowstic-female
+Honedge,679,base
+Doublade,680,base
+AegislashBlade Forme,10026,aegislash-blade
+AegislashShield Forme,681,aegislash-shield
+Spritzee,682,base
+Aromatisse,683,base
+Swirlix,684,base
+Slurpuff,685,base
+Inkay,686,base
+Malamar,687,base
+Binacle,688,base
+Barbaracle,689,base
+Skrelp,690,base
+Dragalge,691,base
+Clauncher,692,base
+Clawitzer,693,base
+Helioptile,694,base
+Heliolisk,695,base
+Tyrunt,696,base
+Tyrantrum,697,base
+Amaura,698,base
+Aurorus,699,base
+Sylveon,700,base
+Hawlucha,701,base
+Dedenne,702,base
+Carbink,703,base
+Goomy,704,base
+Sliggoo,705,base
+Goodra,706,base
+Klefki,707,base
+Phantump,708,base
+Trevenant,709,base
+PumpkabooAverage Size,710,pumpkaboo-average
+PumpkabooSmall Size,10027,pumpkaboo-small
+PumpkabooLarge Size,10028,pumpkaboo-large
+PumpkabooSuper Size,10029,pumpkaboo-super
+GourgeistAverage Size,711,gourgeist-average
+GourgeistSmall Size,10030,gourgeist-small
+GourgeistLarge Size,10031,gourgeist-large
+GourgeistSuper Size,10032,gourgeist-super
+Bergmite,712,base
+Avalugg,713,base
+Noibat,714,base
+Noivern,715,base
+Xerneas,716,base
+Yveltal,717,base
+Zygarde50% Forme,718,base
+Diancie,719,base
+DiancieMega Diancie,10075,diancie-mega
+HoopaHoopa Confined,720,hoopa
+HoopaHoopa Unbound,10086,hoopa-unbound
+Volcanion,721,base
